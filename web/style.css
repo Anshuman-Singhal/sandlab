@@ -1,0 +1,95 @@
+:root {
+  --bg: #101218;
+  --panel: #1a1d26;
+  --text: #e8eaf0;
+  --muted: #9aa0b0;
+  --accent: #e2c078;
+  --border: #2c3040;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+header, main { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+header { padding-top: 24px; }
+h1 { margin: 0; font-size: 2rem; letter-spacing: 0.02em; }
+.tagline { color: var(--muted); margin: 4px 0 20px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.palette { display: flex; flex-wrap: wrap; gap: 6px; }
+
+button {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.swatch::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--swatch);
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.brush { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; }
+.brush input { accent-color: var(--accent); }
+
+.label { color: var(--muted); font-size: 0.9rem; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+  background: #101218;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 12px 0 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.stats strong { color: var(--text); }
+.hint { margin-left: auto; }
+
+.rules { margin: 24px 0 40px; }
+.rules h2 { font-size: 1.1rem; margin-bottom: 8px; }
+.rules ul { padding-left: 20px; color: var(--muted); }
+.rules li { margin-bottom: 4px; }
+.rules b { color: var(--text); }

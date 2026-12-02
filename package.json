@@ -1,0 +1,1 @@
+{"description":"A falling-sand playground: twelve interacting materials simulated cell by cell, with a browser painting canvas and a headless demo. Zero dependencies.","license":"MIT","name":"sandlab","scripts":{"demo":"node bin/demo.mjs","start":"node server.js","test":"node --test tests/sim.test.mjs"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sandlab: a falling-sand playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>sandlab</h1>
+  <p class="tagline">Paint with matter. Sand piles, water pools, oil floats, fire spreads, lava cools, acid eats, gunpowder goes boom.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Material picker">
+    <div id="palette" class="palette"></div>
+    <label class="brush">Brush
+      <input id="brush" type="range" min="1" max="20" value="6">
+      <span id="brush-size">6</span>
+    </label>
+    <button id="pause" type="button">Pause</button>
+    <button id="step" type="button">Step</button>
+    <button id="clear" type="button">Clear</button>
+  </section>
+
+  <section class="controls" aria-label="Presets">
+    <span class="label">Presets:</span>
+    <button data-preset="volcano" type="button">Volcano</button>
+    <button data-preset="rainstorm" type="button">Rainstorm</button>
+    <button data-preset="candle" type="button">Candle</button>
+    <button data-preset="fireworks" type="button">Fireworks</button>
+    <button data-preset="acidrain" type="button">Acid rain</button>
+  </section>
+
+  <canvas id="stage" width="960" height="600"></canvas>
+
+  <section class="stats" aria-label="Simulation stats">
+    <span><strong id="fps">0</strong> fps</span>
+    <span><strong id="particles">0</strong> particles</span>
+    <span><strong id="steps">0</strong> steps</span>
+    <span class="hint">Keys 1-9, 0 select materials. Space pauses. Drag to paint.</span>
+  </section>
+
+  <section class="rules">
+    <h2>How the materials behave</h2>
+    <ul>
+      <li><b>Sand</b> falls and piles into mounds. It sinks through water.</li>
+      <li><b>Water</b> falls, spreads, and pools flat. <b>Oil</b> floats on it.</li>
+      <li><b>Fire</b> rises, burns wood and oil, and lights gunpowder.</li>
+      <li><b>Lava</b> creeps downhill, lights whatever it touches, and cools to stone in water, releasing steam.</li>
+      <li><b>Acid</b> dissolves sand, wood, stone, and gunpowder.</li>
+      <li><b>Steam</b> rises and condenses back to water.</li>
+      <li><b>Gunpowder</b> falls like sand and explodes when lit, chaining to nearby charges.</li>
+      <li><b>Stone</b> falls straight down and stays put. <b>Wall</b> and <b>wood</b> never move on their own.</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
